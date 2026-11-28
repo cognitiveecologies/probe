@@ -1,0 +1,52 @@
+{
+  "_comment": [
+    "Copy this file to apps.json (gitignored) and describe your own apps. The probe reads apps.json if it exists, otherwise this file.",
+    "url: where the app answers. folder: its local source, for README.md and CLAUDE.md (absolute, or relative to PROBE_PROJECTS_DIR).",
+    "docs: extra documents to read as facts (paths or URLs). catalog: the app's heading in your design-decisions catalog (PROBE_CATALOG), if you keep one.",
+    "start: a command that starts a background service if the app isn't answering (left running). dev: a command started for the run and stopped after.",
+    "personal / sensitive: skipped unless --include-private. allowWrites: URL patterns that may POST on a live app. sandbox: see README.",
+    "Entries with \"example\": true are illustrations and are skipped by --all."
+  ],
+  "apps": [
+    {
+      "id": "verbio",
+      "name": "Verbio",
+      "url": "https://cognitiveecologies.github.io/verbio/",
+      "folder": null,
+      "catalog": "",
+      "docs": ["https://raw.githubusercontent.com/cognitiveecologies/verbio/main/README.md"],
+      "kind": "language drills",
+      "notes": "A static site; progress lives in the browser, so it starts in a first-run state and drills can be answered freely."
+    },
+    {
+      "id": "harf",
+      "name": "Harf",
+      "url": "https://cognitiveecologies.github.io/harf/",
+      "folder": null,
+      "catalog": "",
+      "docs": ["https://raw.githubusercontent.com/cognitiveecologies/harf/main/README.md"],
+      "kind": "script drills",
+      "notes": "A static site; progress lives in the browser."
+    },
+    {
+      "id": "my-local-app",
+      "name": "My Local App",
+      "example": true,
+      "url": "http://localhost:3000",
+      "folder": "~/code/my-local-app",
+      "catalog": "My Local App",
+      "dev": "npm run dev",
+      "kind": "notes app",
+      "allowWrites": ["/api/search"],
+      "sandbox": {
+        "port": 3999,
+        "data": "~/code/my-local-app/data",
+        "exclude": ["backups"],
+        "cwd": "~/code/my-local-app",
+        "command": ["node", "--import", "tsx", "server/index.ts"],
+        "env": { "PORT": "{port}", "MY_APP_DATA": "{data}", "SYNC_URL": "" }
+      },
+      "notes": "Illustration only. With a sandbox block the probe copies data/ into sandboxes/my-local-app/, starts a second copy on port 3999 pointed at the copy, and lets the agent save there."
+    }
+  ]
+}
