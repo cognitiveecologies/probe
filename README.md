@@ -1,6 +1,6 @@
 # Probe
 
-Probe walks through a web app in its own headless browser, with a Claude agent at the
+Probe walks through a web app in its own headless browser, with an AI agent at the
 controls, and captures the screenshots a portfolio needs: the functions the app exists for,
 and the design decisions you can see on screen. Each run leaves a folder of full-resolution
 PNGs, a `manifest.json` with titles, captions and privacy flags, and a contact sheet
@@ -44,7 +44,7 @@ because a fresh browser starts with no progress):
   your own catalog, each checked word for word; anything else is dropped and listed.
 - **Privacy flags** on every shot (names, health, money, journal text…). Flagged shots get
   an orange border on the contact sheet.
-- `npm run snap` takes a scripted screenshot with no agent and no Claude usage.
+- `npm run snap` takes a scripted screenshot with no agent and no AI usage.
 
 ## How it works
 
@@ -123,7 +123,7 @@ run. Open its `index.html`. `shots/`, `sandboxes/` and `demo/` are gitignored.
 
 A short run like the one above takes a dozen turns; a thorough one with a sandbox can take 40 to 90.
 
-## Claude
+## AI features
 
 The agent runs through the Claude Agent SDK, which uses the
 [Claude Code](https://docs.claude.com/en/docs/claude-code) CLI. You need either:
